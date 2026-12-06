@@ -1,0 +1,37 @@
+# Corre las pruebas en cada push y en cada pull request, en Windows como la app.
+name: Pruebas
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  pruebas:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Cálculos (unidad)
+        run: npm test
+
+      - name: Tipos y compilación
+        run: npx tsc --noEmit && npx vite build
+
+      - name: La app de escritorio completa (punta a punta)
+        run: node e2e/recorrido.mjs
+
+      - name: Capturas si falló
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: capturas
+          path: e2e/capturas
+          if-no-files-found: ignore

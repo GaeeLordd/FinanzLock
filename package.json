@@ -1,0 +1,37 @@
+{
+  "name": "finanzlock",
+  "productName": "FinanzLock",
+  "description": "Cuánto gano, cuánto gasto y cuánto me queda libre. Versión de escritorio, con los datos solo en esta PC.",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "main": "electron/main.mjs",
+  "scripts": {
+    "postinstall": "node node_modules/electron/install.js",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "iniciar": "electron .",
+    "instalar": "npm ci && npm run build && node scripts/acceso-directo.mjs",
+    "acceso-directo": "node scripts/acceso-directo.mjs",
+    "test": "vitest run --project unidad",
+    "test:e2e": "vite build --logLevel warn && node e2e/recorrido.mjs",
+    "test:conexiones": "vite build --logLevel warn && node e2e/conexiones.mjs",
+    "iconos": "node scripts/iconos.mjs",
+    "traer-base": "node scripts/traer-base.mjs"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "electron": "^45.6.1",
+    "playwright-core": "^1.65.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  }
+}

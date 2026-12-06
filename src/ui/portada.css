@@ -1,0 +1,80 @@
+/* Portada: la pantalla de carga y de actualización. Va enlazada desde index.html para que se vea con estilo
+   desde el primer instante, antes de que cargue la app. Usa siempre el verde de la marca, sea cual sea el tema. */
+.portada {
+  position: fixed; inset: 0; z-index: 100; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center;
+  padding: calc(env(safe-area-inset-top, 0px) + 32px) 24px calc(env(safe-area-inset-bottom, 0px) + 40px);
+  color: #f3f7f1; text-align: center;
+  font: 17px/1.4 system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background:
+    radial-gradient(120% 60% at 100% 75%, rgb(46 160 110 / 0.35), transparent 60%),
+    radial-gradient(90% 50% at 0% 0%, rgb(30 110 80 / 0.35), transparent 70%),
+    linear-gradient(165deg, #0b3a2c 0%, #062a20 45%, #041e17 100%);
+}
+.portada-fondo { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+.portada-centro {
+  position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  max-width: 420px;
+}
+.portada-logo {
+  width: min(42vw, 168px); height: auto; margin-bottom: 18px;
+  filter: drop-shadow(0 0 18px rgb(166 236 206 / 0.35)) drop-shadow(0 6px 10px rgb(0 0 0 / 0.35));
+}
+.portada-nombre {
+  margin: 0; font-size: clamp(2.4rem, 11vw, 3.4rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.05;
+}
+.portada-lema {
+  margin: 0; font-size: 1.15rem; color: #a6dcc0;
+}
+/* La entrada se anima una sola vez: en la portada de index.html y en las que aparecen sobre la app (no en la que la reemplaza al cargar). */
+.portada.anima { animation: portada-aparece 0.25s ease-out both; }
+.portada.anima .portada-logo { animation: portada-entra 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.portada.anima .portada-nombre { animation: portada-sube 0.7s 0.1s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.portada.anima .portada-lema,
+.portada.anima .portada-texto,
+.portada.anima .portada-acciones { animation: portada-sube 0.7s 0.18s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.portada-texto { margin: 6px 0 0; color: #c9ddd5; max-width: 34ch; }
+.portada-acciones { display: grid; gap: 10px; width: 100%; max-width: 300px; margin-top: 14px; }
+.portada-boton {
+  min-height: 50px; border: 0; border-radius: 14px; padding: 0 20px;
+  font: inherit; font-weight: 650; cursor: pointer; touch-action: manipulation;
+  background: #c8e66b; color: #0b2a1f;
+}
+.portada-boton.secundario { background: rgb(255 255 255 / 0.08); color: #f3f7f1; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18); }
+.portada-boton:focus-visible { outline: 3px solid #a6ecce; outline-offset: 3px; }
+
+.portada-estado {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px;
+  min-height: 80px; color: #a6dcc0; font-size: 1.05rem;
+}
+.portada-estado p { margin: 0; }
+.portada-giro {
+  width: 34px; height: 34px; border-radius: 50%;
+  border: 3px solid rgb(166 236 206 / 0.15); border-top-color: #7de0b0; border-right-color: #7de0b0;
+  animation: portada-gira 0.9s linear infinite;
+}
+
+@keyframes portada-aparece { from { opacity: 0; } }
+@keyframes portada-gira { to { transform: rotate(360deg); } }
+@keyframes portada-entra { from { opacity: 0; transform: scale(0.85) rotate(-20deg); } }
+@keyframes portada-sube { from { opacity: 0; transform: translateY(10px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .portada.anima, .portada.anima * { animation: none; }
+  .portada-giro { animation: portada-gira 2.4s linear infinite; }
+}
+
+/* PIN de FinanzLock */
+.portada-pin { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; max-width: 300px; }
+.portada-pin input {
+  width: 100%; min-height: 52px; border: 0; border-radius: 14px; padding: 0 16px;
+  font: inherit; font-size: 1.5rem; letter-spacing: 0.4em; text-align: center;
+  background: rgb(255 255 255 / 0.1); color: #f3f7f1; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.22);
+}
+.portada-pin input:focus-visible { outline: 3px solid #a6ecce; outline-offset: 2px; }
+.portada-pin .portada-acciones { margin-top: 4px; }
+.portada-boton:disabled { opacity: 0.5; cursor: default; }
+.portada-etiqueta { color: #a6dcc0; font-size: 0.95rem; margin-top: 4px; }
+.portada-error { min-height: 1.4em; margin: 0; color: #ffb4a8; font-size: 0.95rem; }
+.portada-nota { margin: 6px 0 0; color: #a6dcc0; font-size: 0.85rem; max-width: 34ch; }
