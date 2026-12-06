@@ -82,7 +82,12 @@ Con los dos en el mismo wifi, lo que se anota en uno aparece en el otro. Si la P
 
 - [Guía de uso](docs/GUIA.md): cómo calcula cada cosa, dónde se guardan los datos, el PIN, las actualizaciones y la sincronización en detalle.
 - [Desarrollo](docs/DESARROLLO.md): cómo está hecha, cómo compilarla y cómo se prueba.
+- [Contribuir](CONTRIBUTING.md): cómo proponer cambios.
+
+## Contribuir
+
+Las mejoras son bienvenidas: hacé un fork, trabajá en una rama y abrí un pull request. Para ideas o errores, abrí un [issue](https://github.com/GaeeLordd/FinanzLock/issues). En [CONTRIBUTING.md](CONTRIBUTING.md) está cómo preparar el entorno y qué revisar antes de mandar los cambios.
 
 ## Licencia
 
-© 2026 GaeeLordd. Todos los derechos reservados. El código es visible para que la app pueda descargarse y actualizarse, pero no es de uso libre: se permite instalarla y usarla de forma personal, no copiarla, modificarla ni redistribuirla. Ver [LICENSE](LICENSE).
+[MIT](LICENSE): se puede usar, copiar, modificar y redistribuir libremente, manteniendo el aviso de copyright.

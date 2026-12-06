@@ -1,37 +1,21 @@
-FinanzLock
-Copyright (c) 2026 GaeeLordd. Todos los derechos reservados.
+MIT License
 
-Este repositorio es público solamente para que la aplicación se pueda descargar
-y actualizar. Que el código se pueda ver no otorga ningún permiso para usarlo de
-otra manera.
+Copyright (c) 2026 GaeeLordd
 
-SE PERMITE
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-  Descargar, instalar y usar FinanzLock, tal como se publica en este repositorio
-  y en sus versiones (Releases), para uso personal y no comercial.
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-NO SE PERMITE, sin autorización previa y por escrito del autor:
-
-  1. Copiar, modificar, adaptar, traducir o crear obras derivadas del código
-     fuente, el diseño, las pantallas, el ícono o los textos, en todo o en parte.
-  2. Redistribuir, publicar, vender, alquilar, sublicenciar u ofrecer la
-     aplicación o partes de ella, con este nombre o con cualquier otro.
-  3. Usar el nombre "FinanzLock" o su ícono para identificar otro producto.
-
-Hacer un fork dentro de GitHub está permitido solo en la medida en que lo exigen
-los Términos de Servicio de GitHub, y no otorga ninguno de los permisos que
-este documento no concede.
-
-SIN GARANTÍA
-
-  LA APLICACIÓN SE ENTREGA "TAL CUAL", SIN GARANTÍAS DE NINGÚN TIPO. EL AUTOR NO
-  RESPONDE POR PÉRDIDAS DE DATOS NI POR DECISIONES TOMADAS A PARTIR DE LOS
-  CÁLCULOS DE LA APLICACIÓN. Conviene guardar copias de respaldo.
-
--------------------------------------------------------------------------------
-
-Copyright (c) 2026 GaeeLordd. All rights reserved. The source is public only so
-the app can be downloaded and updated. Personal, non-commercial use of the
-published app is allowed. Copying, modifying, redistributing or reusing the code,
-design, name or icon requires prior written permission from the author. Provided
-"as is", without warranty of any kind.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
