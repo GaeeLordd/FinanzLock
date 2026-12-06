@@ -14,6 +14,8 @@ export interface ApiElectron {
   escribirDatos(ops: OpJSON[]): Promise<void>
   alCambiarDatos(f: (estado: Partial<Estado>) => void): () => void
   abrirCarpeta(): Promise<string>
+  /** Pregunta y, si se acepta, desinstala y cierra la app (la promesa no llega a resolverse). */
+  desinstalar(): Promise<boolean>
   buscarActualizacion(): Promise<Busqueda>
   actualizar(): Promise<{ ok: boolean; error?: string }>
   iniciarVinculo(): Promise<Vinculo>
@@ -46,6 +48,7 @@ export function crearEscritorio(api: ApiElectron): Plataforma {
     buscarActualizacion: api.buscarActualizacion,
     actualizar: api.actualizar,
     abrirCarpeta: api.abrirCarpeta,
+    desinstalar: api.desinstalar,
     pc: {
       iniciarVinculo: api.iniciarVinculo,
       cancelarVinculo: api.cancelarVinculo,

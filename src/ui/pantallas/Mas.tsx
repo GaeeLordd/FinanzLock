@@ -173,6 +173,18 @@ function Seguridad({ api }: { api: Plataforma }) {
           {buscando ? 'Buscando…' : 'Buscar actualizaciones'}
         </button>
       </div>
+      {api.desinstalar && (
+        <>
+          <h2>Desinstalar</h2>
+          <p className="texto">
+            Borra FinanzLock de esta PC. Antes pregunta si querés conservar tus datos. También se puede desde
+            Configuración de Windows &gt; Aplicaciones.
+          </p>
+          <div className="acciones">
+            <button type="button" className="boton peligro" onClick={() => void api.desinstalar?.()}>Desinstalar FinanzLock</button>
+          </div>
+        </>
+      )}
       {cambiando && <CambiarPin api={api} alCerrar={() => setCambiando(false)} />}
     </section>
   )

@@ -8,7 +8,8 @@ FinanzLock es una app web (React, TypeScript y Vite) que corre dentro de [Electr
 
 - `npm run iniciar` abre la app desde la carpeta (compila antes con `npm run build` si cambiaste la interfaz).
 - `npm run dev` abre solo la interfaz en el navegador, con los datos en ese navegador: sirve para trabajar en las pantallas.
-- Para probar sin tocar tus datos: `$env:FINANZLOCK_CARPETA = "C:\temp\finanzlock-prueba"; npm run iniciar`.
+- Para probar sin tocar tus datos: `$env:FINANZLOCK_CARPETA = "C:\temp\finanzlock-prueba"; npm run iniciar`. Con esa variable tampoco toca el registro de Windows ni los accesos directos.
+- **Ojo con Desinstalar en la carpeta de desarrollo:** borra la carpeta desde la que corre la app (avisa si tiene cambios sin subir).
 
 ## Android
 
@@ -58,7 +59,7 @@ Para regenerar las capturas de esta documentación (con datos de ejemplo): `npx 
 
 ## Carpetas
 
-- `electron`: el programa de escritorio. `main.mjs` abre la ventana y atiende a la página; `datos.mjs` guarda el archivo; `pin.mjs` el PIN; `actualizar.mjs` las actualizaciones desde GitHub; `sincro.mjs` y `cifrado.mjs` atienden a los celulares.
+- `electron`: el programa de escritorio. `main.mjs` abre la ventana y atiende a la página; `datos.mjs` guarda el archivo; `pin.mjs` el PIN; `actualizar.mjs` las actualizaciones desde GitHub; `sincro.mjs` y `cifrado.mjs` atienden a los celulares; `windows.mjs` la anota en Configuración > Aplicaciones y la desinstala (con `--desinstalar`, que es lo que usa Windows).
 - `android`: el proyecto nativo de Android (Capacitor). `RedLocalPlugin.java` pide el permiso de red local de Android 17.
 - `src/dominio`: cálculos y reglas, sin interfaz ni disco (igual que en la base).
 - `src/datos`: `plataforma.ts` elige dónde corre; `escritorio.ts` habla con Electron; `android.ts` guarda en el celular y sincroniza con la PC; `local.ts` guarda en el navegador para `npm run dev`.

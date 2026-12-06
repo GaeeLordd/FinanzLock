@@ -19,18 +19,17 @@ function deB64(s: string): Uint8Array<ArrayBuffer> {
   return bytes
 }
 
-export async function idDeCodigo(codigo: string): Promise<string> {
-  const hash = await crypto.subtle.digest('SHA-256', texto.encode(`finanzlock-id:${normalizarCodigo(codigo)}`))
-  return b64(hash).slice(0, 22)
+async function pbkdf2(codigo: string, sal: string, bits: number): Promise<string> {
+  const base = await crypto.subtle.importKey('raw', texto.encode(normalizarCodigo(codigo)), 'PBKDF2', false, ['deriveBits'])
+  return b64(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: texto.encode(sal), iterations: ITERACIONES }, base, bits))
 }
+
+/** Viaja sin cifrar en cada pedido: sale de PBKDF2 para que no sirva para adivinar el código. */
+export const idDeCodigo = (codigo: string): Promise<string> => pbkdf2(codigo, 'finanzlock-id:2', 128)
 
 /** La clave en base64url, para guardarla. */
 export async function claveDeCodigo(codigo: string): Promise<string> {
-  const id = await idDeCodigo(codigo)
-  const base = await crypto.subtle.importKey('raw', texto.encode(normalizarCodigo(codigo)), 'PBKDF2', false, ['deriveBits'])
-  const bits = await crypto.subtle.deriveBits(
-    { name: 'PBKDF2', hash: 'SHA-256', salt: texto.encode(`finanzlock-clave:${id}`), iterations: ITERACIONES }, base, 256)
-  return b64(bits)
+  return pbkdf2(codigo, `finanzlock-clave:${await idDeCodigo(codigo)}`, 256)
 }
 
 const aad = (id: string, sentido: string) => texto.encode(`finanzlock:1:${id}:${sentido}`)

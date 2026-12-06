@@ -67,6 +67,8 @@ npm run instalar
 
 Crea el acceso directo **FinanzLock** en el escritorio y en el menú Inicio. La carpeta tiene que quedar donde está: el acceso directo apunta ahí. Desde ese momento FinanzLock se actualiza sola cada vez que se abre.
 
+**Desinstalar.** Desde **Configuración de Windows > Aplicaciones > FinanzLock > Desinstalar**, o en la app desde **Ajustes > Desinstalar FinanzLock**. Pregunta si querés borrar también tus datos (si no, quedan guardados por si la volvés a instalar).
+
 ## La PC y el celular, sincronizados
 
 <img src="docs/capturas/pc-vincular.png" width="420" align="right" alt="Vincular un celular desde la PC">

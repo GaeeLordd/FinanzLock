@@ -49,6 +49,13 @@ describe('cifrado entre la PC y el celular', () => {
     expect(await celular.claveDeCodigo(codigo)).toBe(pc.claveDeCodigo(codigo))
   })
 
+  it('el identificador, que viaja sin cifrar, no es un hash rápido del código', async () => {
+    const { createHash } = await import('node:crypto')
+    const rapido = createHash('sha256').update(`finanzlock-id:${codigo}`).digest('base64url').slice(0, 22)
+    expect(pc.idDeCodigo(codigo)).not.toBe(rapido)
+    expect(pc.idDeCodigo(codigo)).toHaveLength(22)
+  })
+
   it('lo que cifra uno lo descifra el otro', async () => {
     const id = pc.idDeCodigo(codigo)
     const clave = pc.claveDeCodigo(codigo)

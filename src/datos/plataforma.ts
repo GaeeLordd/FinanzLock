@@ -97,6 +97,8 @@ export interface Plataforma {
   /** En la PC, si sale bien, la app se reinicia y la promesa no llega a resolverse. En Android abre la descarga. */
   actualizar(): Promise<{ ok: boolean; error?: string; descarga?: boolean }>
   abrirCarpeta?(): Promise<unknown>
+  /** Solo en la PC: pregunta y desinstala FinanzLock. false si se canceló. */
+  desinstalar?(): Promise<boolean>
   /** Guarda o comparte un archivo (en Android el WebView no descarga solo). */
   entregarArchivo?(nombre: string, contenido: string, tipo: string): Promise<boolean>
   pc?: LadoPC

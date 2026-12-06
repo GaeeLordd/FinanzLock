@@ -6,6 +6,7 @@
 - [En el celular](#en-el-celular)
 - [La PC y el celular](#la-pc-y-el-celular)
 - [Actualizaciones](#actualizaciones)
+- [Desinstalar](#desinstalar)
 - [Los datos](#los-datos)
 - [El PIN](#el-pin)
 - [Cómo calcula cada cosa](#cómo-calcula-cada-cosa)
@@ -53,6 +54,17 @@ Desde ahí, con los dos en el mismo wifi y FinanzLock abierto en la PC, se sincr
 - Si GitHub no la deja entrar, lo avisa en rojo en vez de dejar de actualizarse sin decir nada. Abrir una consola en la carpeta y ejecutar `git fetch` muestra el motivo.
 
 **En Android**, ver [En el celular](#en-el-celular).
+
+## Desinstalar
+
+**En la PC.** Desde **Configuración de Windows > Aplicaciones > Aplicaciones instaladas > FinanzLock > Desinstalar**, o desde la app en **Ajustes > Desinstalar FinanzLock** (ahí pide el PIN antes, como toda la app).
+
+- Borra la carpeta del programa, los accesos directos del escritorio y del menú Inicio, el inicio con Windows y la anotación en Aplicaciones. No hace falta ser administrador.
+- **Tus datos se conservan**, salvo que marques **Borrar también mis datos**: en ese caso pide confirmar de nuevo y borra `%APPDATA%\FinanzLock` entera (datos, copias diarias, PIN y celulares vinculados). No se puede deshacer, así que antes conviene exportar una copia en **Respaldo**.
+- Si la carpeta del programa tiene cambios que no están en GitHub (por ejemplo, si trabajás en ella), lo avisa antes.
+- Los celulares vinculados dejan de sincronizar; lo anotado en cada uno queda ahí.
+
+**En Android**, como cualquier app: mantenela apretada > **Desinstalar**. Android borra también sus datos.
 
 ## Los datos
 

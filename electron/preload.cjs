@@ -19,6 +19,7 @@ contextBridge.exposeInMainWorld('finanzlock', {
   escribirDatos: llamar('datos:escribir'),
   alCambiarDatos: escuchar('datos:cambiaron'),
   abrirCarpeta: llamar('carpeta'),
+  desinstalar: llamar('desinstalar'),
   buscarActualizacion: llamar('actualizacion:buscar'),
   actualizar: llamar('actualizacion:aplicar'),
   iniciarVinculo: llamar('vinculo:iniciar'),
