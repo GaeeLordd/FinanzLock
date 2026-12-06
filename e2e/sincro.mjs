@@ -102,6 +102,8 @@ try {
   await primeraVez(c)
   await anotar(c, '7', 'Gasto viejo del celular')
   await esperarQue('el celular guarda solo', () => verGasto(c, 'Gasto viejo del celular'))
+  await esperarQue('sin vincular dice que es solo de este celular', async () =>
+    assert.equal(limpio(await c.locator('.sincro').innerText()), 'Solo en este dispositivo'))
 
   console.log('Vincular')
   await ir(pc.p, 'Ajustes')

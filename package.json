@@ -1,7 +1,7 @@
 {
   "name": "finanzlock",
   "productName": "FinanzLock",
-  "description": "Cuánto gano, cuánto gasto y cuánto me queda libre. Versión de escritorio, con los datos solo en esta PC.",
+  "description": "Finanzas personales sin nube para Windows y Android: los datos quedan en tus dispositivos, detrás de un PIN.",
   "private": true,
   "version": "1.0.0",
   "type": "module",
@@ -45,5 +45,7 @@
     "typescript": "^7.0.2",
     "vite": "^8.4.0",
     "vitest": "^5.1.2"
-  }
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "GaeeLordd"
 }

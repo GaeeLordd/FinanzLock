@@ -133,7 +133,8 @@ export function crearRepositorioPlataforma(p: Plataforma, inicial: Partial<Estad
   let dejar: (() => void) | undefined
 
   return {
-    local: p.tipo === 'escritorio',
+    // Los datos viven en el dispositivo; si está vinculado, el estado de la sincronización lo dice instantanea.sincro.
+    local: true,
     suscribir(alCambiar, alFallar) {
       fallar = alFallar
       oyentes.add(alCambiar)
