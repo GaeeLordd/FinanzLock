@@ -44,7 +44,7 @@ try {
   const lineas = texto.split('\n').filter((l) => l.includes('$'))
   for (const l of lineas) console.log(`  ${l.trim()}`)
   for (const n of NOMBRES) {
-    assert.ok(lineas.some((l) => new RegExp(`^${n}\b(?! AL30)`).test(l.trim())) || texto.includes(n), `falta ${n}`)
+    assert.ok(lineas.some((l) => new RegExp(`^${n}\\b(?! AL30)`).test(l.trim())) || texto.includes(n), `falta ${n}`)
   }
   assert.equal(respuestas['dolarapi.com'], 200, 'DolarApi no respondió 200')
   assert.equal(respuestas['criptoya.com'], 200, 'CriptoYa no respondió 200')
