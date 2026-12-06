@@ -1,6 +1,6 @@
 # FinanzLock
 
-Finanzas personales: cuánto ganás, cuánto gastás y en qué, cuánto separar y cuánto te queda libre. **Sin nube ni cuentas**: los datos quedan solo en tu PC, detrás de un PIN.
+Finanzas personales: cuánto ganás, cuánto gastás y en qué, cuánto separar y cuánto te queda libre. **Sin nube ni cuentas**: los datos quedan en tu PC y en tu celular, detrás de un PIN, y se sincronizan entre ellos por el wifi de tu casa.
 
 ## Instalarla
 
@@ -22,6 +22,30 @@ Eso instala lo necesario, prepara la app y crea el acceso directo **FinanzLock**
 
 La primera vez que la abras te pide que elijas el PIN y después el tipo de cambio, el sueldo y el ahorro.
 
+## En el celular (Android)
+
+Desde el celular, descargá [FinanzLock.apk](https://github.com/GaeeLordd/FinanzLock/releases/latest/download/FinanzLock.apk) y abrilo. Android pregunta si dejás que el navegador instale apps: aceptá solo para esa vez. Necesita Android 8 o más nuevo.
+
+- Funciona sola, sin PC: los datos quedan en el celular, en una parte que las otras apps no pueden leer.
+- Si la vinculás con FinanzLock de una PC (ver abajo), las dos muestran lo mismo.
+- **Actualizaciones.** Al abrirse busca versiones nuevas en GitHub y avisa abajo; **Actualizar** descarga el APK nuevo y Android lo instala encima, sin tocar los datos.
+- **PIN.** Igual que en la PC. Si la app queda más de un minuto en segundo plano, al volver lo pide de nuevo.
+- **Respaldo.** **Exportar** abre el menú de compartir de Android para guardar la copia donde quieras.
+
+## Sincronizar la PC y el celular
+
+1. En la PC: **Ajustes > Celulares > Vincular un celular**. Aparece un código QR que vale 10 minutos.
+2. En el celular: **Más > Sincronizar con la PC > Escanear el código** (o **Escribir el código** con la dirección y el código que muestra la PC).
+
+Desde ahí, con los dos en el mismo wifi y FinanzLock abierto en la PC, se sincronizan solos: el celular manda lo que anotás al toque y trae lo de la PC cada 30 segundos. Sin la PC, el celular sigue andando y guarda los cambios como pendientes hasta encontrarla.
+
+- **La PC manda.** Al vincular, el celular toma los datos de la PC (si la PC no tiene datos, le pasa los del celular). Después cada cambio se aplica en orden en la PC.
+- **Privacidad.** No pasa por internet ni por ningún servidor: el celular le habla directo a la PC por el wifi. Todo viaja cifrado (AES-256-GCM) con una clave que sale del código del vínculo, y la PC solo atiende a los celulares vinculados.
+- **Firewall.** La primera vez, Windows pregunta si FinanzLock puede usar la red: permitilo en redes **privadas**. La PC atiende en el puerto 47390, solo mientras tenga celulares vinculados.
+- **Con la ventana cerrada.** Con celulares vinculados, cerrar la ventana deja FinanzLock junto al reloj, atendiendo a los celulares (se sale desde ese ícono). En **Ajustes > Celulares** se puede apagar, o hacer que abra con Windows.
+- **Android 17 en adelante** pide permiso para usar la red local la primera vez que vinculás. Si lo negaste, habilitalo en Ajustes de Android > Apps > FinanzLock > Permisos.
+- **Desvincular.** Desde la PC (**Ajustes > Celulares**) o desde el celular. Los datos quedan en el celular tal como estaban.
+
 ## Actualizaciones
 
 Cada vez que se abre, FinanzLock pregunta a GitHub si hay commits nuevos en `main`. Si los hay, los baja (`git pull`), recompila y se vuelve a abrir sola. Si cambiaron las dependencias, se abre una ventana negra que las reinstala; no la cierres, al terminar vuelve a abrir la app.
@@ -31,9 +55,8 @@ Cada vez que se abre, FinanzLock pregunta a GitHub si hay commits nuevos en `mai
 - Para no pisar nada, no se actualiza sola si modificaste archivos de la carpeta o si no está en la rama `main`. En ese caso actualizala a mano con `git pull` y `npm run build`.
 - Si la versión nueva no compila, vuelve a la anterior y lo avisa.
 - Si GitHub no la deja entrar (por ejemplo, si el repositorio volviera a ser privado y la sesión de Git venció), lo avisa en rojo en vez de dejar de actualizarse sin decir nada. Se arregla abriendo una consola en la carpeta y ejecutando `git fetch`.
-- Si GitHub no la deja entrar (por ejemplo, si el repositorio volviera a ser privado y la sesión de Git venció), lo avisa en rojo en vez de dejar de actualizarse sin decir nada. Se arregla abriendo una consola en la carpeta y ejecutando `git fetch`.
 
-Para publicar una versión nueva alcanza con hacer push a `main`.
+Para publicar una versión nueva alcanza con hacer push a `main`. Si cambió algo de la app, GitHub además arma el APK de Android y lo publica como versión `android-<número>` (`.github/workflows/android.yml`).
 
 ## Tus datos
 
@@ -79,16 +102,28 @@ El PIN es un candado de la app: evita que alguien que usa tu PC la abra, pero **
 | --- | --- |
 | `npm test` | Cálculos, meses, monedas y respaldo |
 | `npm run test:e2e` | La app de escritorio completa: PIN, primer inicio, datos en el archivo, bloqueo y cambio de PIN (con una carpeta de datos temporal) |
-| `npm run test:conexiones` | Las conexiones reales, sin simular: DolarApi, CriptoYa (los 8 dólares) y el acceso al repositorio de GitHub. Necesita internet |
+| `npm run test:sincro` | La PC y el celular juntos: la app de escritorio y la de Android (en un navegador) se vinculan con el código y se pasan cambios en los dos sentidos, también con la PC cerrada |
 | `npm run test:conexiones` | Las conexiones reales, sin simular: DolarApi, CriptoYa (los 8 dólares) y el acceso al repositorio de GitHub. Necesita internet |
 
-En GitHub corren `npm test` y `npm run test:e2e` solas en cada push (`.github/workflows/pruebas.yml`).
+En GitHub corren `npm test`, `npm run test:e2e` y `npm run test:sincro` solas en cada push (`.github/workflows/pruebas.yml`).
 
 ## Desarrollar
 
 - `npm run iniciar` abre la app desde la carpeta (compila antes con `npm run build` si cambiaste la interfaz).
 - `npm run dev` abre solo la interfaz en el navegador, con los datos en ese navegador: sirve para trabajar en las pantallas.
 - Para probar sin tocar tus datos: `$env:FINANZLOCK_CARPETA = "C:\temp\finanzlock-prueba"; npm run iniciar`.
+
+### Android
+
+La app de Android es la misma interfaz, empaquetada con [Capacitor](https://capacitorjs.com) (`android/`). Para armar el APK en la PC hace falta el SDK de Android (el de Android Studio) y Java 21 o más nuevo:
+
+```powershell
+npm run android:apk
+```
+
+Deja `apk/FinanzLock.apk`. Sin llave, sale firmado para pruebas: sirve para tu celular, pero no se puede actualizar encima con las versiones de GitHub.
+
+**La llave de firma.** Android solo instala una versión nueva encima de la anterior si las dos están firmadas con la misma llave. La llave no está en el repositorio: GitHub la tiene en los secretos `FINANZLOCK_LLAVE` (el `.p12` en base64) y `FINANZLOCK_LLAVE_CLAVE` (su contraseña). Guardá una copia fuera de la PC: si se pierde, para actualizar habría que desinstalar la app en los celulares.
 
 ### Traer cambios del repositorio base
 
@@ -106,8 +141,9 @@ Lo que choca con cambios propios de FinanzLock queda marcado como conflicto (cas
 
 ## Carpetas
 
-- `electron`: el programa de escritorio. `main.mjs` abre la ventana y atiende a la página; `datos.mjs` guarda el archivo; `pin.mjs` el PIN; `actualizar.mjs` las actualizaciones desde GitHub.
+- `electron`: el programa de escritorio. `main.mjs` abre la ventana y atiende a la página; `datos.mjs` guarda el archivo; `pin.mjs` el PIN; `actualizar.mjs` las actualizaciones desde GitHub; `sincro.mjs` y `cifrado.mjs` atienden a los celulares.
+- `android`: el proyecto nativo de Android (Capacitor). `RedLocalPlugin.java` pide el permiso de red local de Android 17.
 - `src/dominio`: cálculos y reglas, sin interfaz ni disco (igual que en la base).
-- `src/datos`: `escritorio.ts` habla con Electron; `local.ts` guarda en el navegador para `npm run dev`.
+- `src/datos`: `plataforma.ts` elige dónde corre; `escritorio.ts` habla con Electron; `android.ts` guarda en el celular y sincroniza con la PC; `local.ts` guarda en el navegador para `npm run dev`.
 - `src/ui`: pantallas. `Bloqueo.tsx` es la del PIN.
-- `scripts`: acceso directo, íconos, el actualizador que corre con la app cerrada y el que trae cambios de la base.
+- `scripts`: acceso directo, íconos, el actualizador que corre con la app cerrada, el que trae cambios de la base y el que arma el APK.

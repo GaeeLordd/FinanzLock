@@ -11,19 +11,31 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "iniciar": "electron .",
+    "android": "vite build --mode android && cap sync android",
+    "android:apk": "node scripts/apk.mjs",
     "instalar": "npm ci && npm run build && node scripts/acceso-directo.mjs",
     "acceso-directo": "node scripts/acceso-directo.mjs",
     "test": "vitest run --project unidad",
     "test:e2e": "vite build --logLevel warn && node e2e/recorrido.mjs",
     "test:conexiones": "vite build --logLevel warn && node e2e/conexiones.mjs",
     "iconos": "node scripts/iconos.mjs",
-    "traer-base": "node scripts/traer-base.mjs"
+    "traer-base": "node scripts/traer-base.mjs",
+    "test:sincro": "vite build --logLevel warn && vite build --mode android --logLevel warn && node e2e/sincro.mjs"
   },
   "dependencies": {
+    "@capacitor-mlkit/barcode-scanning": "^8.2.2",
+    "@capacitor/android": "^9.1.0",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/browser": "^9.0.2",
+    "@capacitor/core": "^9.1.0",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/share": "^9.0.2",
+    "qrcode": "^1.5.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@capacitor/cli": "^9.1.0",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",

@@ -28,6 +28,9 @@ jobs:
       - name: La app de escritorio completa (punta a punta)
         run: node e2e/recorrido.mjs
 
+      - name: La PC y el celular sincronizando (punta a punta)
+        run: npx vite build --mode android --logLevel warn && node e2e/sincro.mjs
+
       - name: Capturas si falló
         if: failure()
         uses: actions/upload-artifact@v7

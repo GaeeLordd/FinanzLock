@@ -776,3 +776,11 @@ dialog::backdrop { background: rgb(8 18 15 / 0.5); }
   dialog { width: 480px; margin: auto; border-radius: 22px; }
   .avisos { inset: auto 16px 24px 248px; }
 }
+
+/* FinanzLock: sincronizar con la PC */
+.opcion { display: flex; gap: 12px; align-items: flex-start; margin-top: 14px; cursor: pointer; }
+.opcion input { width: 20px; height: 20px; margin: 2px 0 0; flex: none; accent-color: var(--principal, #124e43); }
+.opcion small { display: block; color: var(--texto-2); font-size: 0.85rem; margin-top: 2px; }
+.pasos { margin: 0 0 12px; padding-left: 1.3em; line-height: 1.5; }
+.codigo-qr { display: block; width: min(260px, 70vw); height: auto; margin: 8px auto 14px; background: #fff; border-radius: 12px; padding: 8px; }
+.codigo-grande { font-size: 1.15em; letter-spacing: 0.08em; }

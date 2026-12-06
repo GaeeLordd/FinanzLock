@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
-import type { Escritorio } from '../datos/escritorio.ts'
-import { crearRepositorioArchivo, iniciar } from '../datos/escritorio.ts'
+import type { Plataforma } from '../datos/plataforma.ts'
+import { crearRepositorioPlataforma, iniciar } from '../datos/plataforma.ts'
 import type { Repositorio } from '../datos/repositorio.ts'
 import { revisarAlAbrir, useErrorActualizacion } from './actualizacion.ts'
 import { Portada } from './Portada.tsx'
@@ -14,7 +14,7 @@ type Fase =
   | { f: 'error'; texto: string }
 
 /** Al abrir: busca actualizaciones, pide el PIN (o lo crea la primera vez) y recién ahí carga los datos. */
-export function ConPin({ api, children }: { api: Escritorio; children: (repo: Repositorio) => ReactNode }) {
+export function ConPin({ api, children }: { api: Plataforma; children: (repo: Repositorio) => ReactNode }) {
   const [fase, setFase] = useState<Fase>({ f: 'buscando' })
   const empezado = useRef(false)
 
@@ -31,7 +31,7 @@ export function ConPin({ api, children }: { api: Escritorio; children: (repo: Re
   async function abrir() {
     setFase({ f: 'abriendo' })
     try {
-      setFase({ f: 'listo', repo: crearRepositorioArchivo(api, await api.leerDatos()) })
+      setFase({ f: 'listo', repo: crearRepositorioPlataforma(api, await api.leerDatos()) })
     } catch {
       setFase({ f: 'error', texto: 'No se pudieron leer tus datos. Revisá el archivo finanzas.json en la carpeta de datos.' })
     }
@@ -46,7 +46,7 @@ export function ConPin({ api, children }: { api: Escritorio; children: (repo: Re
 
 const soloNumeros = (s: string) => s.replace(/\D/g, '').slice(0, 8)
 
-function PedirPin({ api, crear, alEntrar }: { api: Escritorio; crear: boolean; alEntrar(): void }) {
+function PedirPin({ api, crear, alEntrar }: { api: Plataforma; crear: boolean; alEntrar(): void }) {
   const [pin, setPin] = useState('')
   const [repetido, setRepetido] = useState('')
   const [mensaje, setMensaje] = useState('')

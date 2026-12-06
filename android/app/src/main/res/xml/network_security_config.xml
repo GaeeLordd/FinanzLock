@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- FinanzLock habla con la PC por http en el wifi (la dirección es la que tenga la PC, por eso no se puede
+     nombrar acá). Lo que viaja va cifrado con AES-256-GCM con la clave del vínculo, así que http alcanza. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

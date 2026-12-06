@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import type { Escritorio } from '../../datos/escritorio.ts'
-import { datosDeInicio, escritorio } from '../../datos/escritorio.ts'
+import type { Plataforma } from '../../datos/plataforma.ts'
+import { datosDeInicio, plataforma } from '../../datos/plataforma.ts'
 import { elegirMonedaPrincipal } from '../../dominio/acciones.ts'
 import type { Moneda } from '../../dominio/tipos.ts'
 import { monedaDeCuenta } from '../../dominio/resumen.ts'
@@ -10,6 +10,7 @@ import type { NombreIcono } from '../componentes.tsx'
 import { ir, useApp } from '../contexto.tsx'
 import type { Ruta } from '../contexto.tsx'
 import { MODOS, TEMAS, useModo, useTema } from '../tema.ts'
+import { SeccionCelulares, SeccionPC } from './Vinculos.tsx'
 
 export function Mas() {
   const items: [Ruta, NombreIcono, string, string][] = [
@@ -38,7 +39,9 @@ export function Mas() {
       </section>
       <ElegirMoneda />
       <ElegirTema />
-      {escritorio ? <Seguridad api={escritorio} /> : (
+      {plataforma()?.pc && <SeccionCelulares pc={plataforma()!.pc!} />}
+      {plataforma()?.celular && <SeccionPC celular={plataforma()!.celular!} />}
+      {plataforma() ? <Seguridad api={plataforma()!} /> : (
         <section className="tarjeta">
           <h2>Tus datos</h2>
           <p className="texto">Estás usando la interfaz en el navegador: los datos se guardan solo acá. Abrí FinanzLock para usarla de verdad.</p>
@@ -121,7 +124,7 @@ const MOTIVOS: Record<string, string> = {
 }
 
 /** Datos guardados en esta PC, PIN y actualizaciones. */
-function Seguridad({ api }: { api: Escritorio }) {
+function Seguridad({ api }: { api: Plataforma }) {
   const { avisar } = useApp()
   const info = datosDeInicio()
   const [cambiando, setCambiando] = useState(false)
@@ -139,20 +142,31 @@ function Seguridad({ api }: { api: Escritorio }) {
   return (
     <section className="tarjeta">
       <h2>Seguridad y datos</h2>
-      <p className="texto">
-        Tus datos se guardan solo en esta PC{info ? <>, en <code>{info.carpeta}</code></> : ''}. Cada día se guarda una copia
-        automática en la carpeta <code>respaldos</code> (las últimas 30). Igual conviene exportar una copia en Respaldo y
-        guardarla en otro lado.
-      </p>
+      {api.tipo === 'escritorio' ? (
+        <p className="texto">
+          Tus datos se guardan en esta PC{info ? <>, en <code>{info.carpeta}</code></> : ''}. Cada día se guarda una copia
+          automática en la carpeta <code>respaldos</code> (las últimas 30). Igual conviene exportar una copia en Respaldo y
+          guardarla en otro lado.
+        </p>
+      ) : (
+        <p className="texto">
+          Tus datos se guardan en este celular, donde otras apps no pueden leerlos. Si la app queda más de un minuto en
+          segundo plano, al volver pide el PIN.
+        </p>
+      )}
       <div className="acciones">
         <button type="button" className="boton" onClick={() => void api.bloquear()}>Bloquear ahora</button>
         <button type="button" className="boton secundario" onClick={() => setCambiando(true)}>Cambiar el PIN</button>
-        <button type="button" className="boton secundario" onClick={() => void api.abrirCarpeta()}>Abrir la carpeta de datos</button>
+        {api.abrirCarpeta && (
+          <button type="button" className="boton secundario" onClick={() => void api.abrirCarpeta?.()}>Abrir la carpeta de datos</button>
+        )}
       </div>
       <h2>Versión</h2>
       <p className="texto">
         {info?.version ? <>Versión <code>{info.version.hash}</code> del {fecha}. </> : null}
-        Al abrirse, FinanzLock busca versiones nuevas en GitHub y se actualiza sola.
+        {api.tipo === 'escritorio'
+          ? 'Al abrirse, FinanzLock busca versiones nuevas en GitHub y se actualiza sola.'
+          : 'Al abrirse, FinanzLock busca versiones nuevas en GitHub y te avisa: la descarga la instala Android.'}
       </p>
       <div className="acciones">
         <button type="button" className="boton secundario" disabled={buscando} onClick={() => void buscar()}>
@@ -166,7 +180,7 @@ function Seguridad({ api }: { api: Escritorio }) {
 
 const soloNumeros = (s: string) => s.replace(/\D/g, '').slice(0, 8)
 
-function CambiarPin({ api, alCerrar }: { api: Escritorio; alCerrar(): void }) {
+function CambiarPin({ api, alCerrar }: { api: Plataforma; alCerrar(): void }) {
   const { avisar } = useApp()
   const [actual, setActual] = useState('')
   const [nuevo, setNuevo] = useState('')

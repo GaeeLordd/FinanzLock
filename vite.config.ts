@@ -2,9 +2,11 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vitest/config'
 
 // La app se compila a dist/ y la abre Electron (electron/main.mjs) desde ahí, sin servidor.
-export default defineConfig({
+// Con --mode android se compila a dist-android/, que Capacitor copia adentro de la app de Android.
+export default defineConfig(({ mode }) => ({
   plugins: [react()],
   build: {
+    outDir: mode === 'android' ? 'dist-android' : 'dist',
     rolldownOptions: {
       output: {
         codeSplitting: {
@@ -16,4 +18,4 @@ export default defineConfig({
   test: {
     projects: [{ test: { name: 'unidad', include: ['pruebas/unidad/**/*.test.ts'] } }],
   },
-})
+}))

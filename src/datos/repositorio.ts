@@ -9,6 +9,13 @@ export interface Instantanea {
   confirmado: boolean
   /** Documentos guardados acá que todavía no llegaron al servidor. */
   pendientes: number
+  /** FinanzLock: cómo va la sincronización con la PC o los celulares, para mostrarlo arriba. */
+  sincro?: Sincro
+}
+
+export interface Sincro {
+  clase: 'bien' | 'espera' | 'neutro'
+  texto: string
 }
 
 export interface Repositorio {

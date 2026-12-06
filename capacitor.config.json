@@ -1,0 +1,8 @@
+{
+  "appId": "ar.finanzlock.app",
+  "appName": "FinanzLock",
+  "webDir": "dist-android",
+  "android": {
+    "backgroundColor": "#062a20"
+  }
+}

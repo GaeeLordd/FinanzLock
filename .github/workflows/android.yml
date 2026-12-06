@@ -1,0 +1,93 @@
+# Arma el APK firmado de Android y lo publica como versión (Release) del repositorio: android-<número>.
+# La app de Android mira la última versión publicada para avisar que hay una nueva.
+#
+# Necesita dos secretos del repositorio (Settings > Secrets and variables > Actions):
+#   FINANZLOCK_LLAVE        la llave de firma (.p12) en base64
+#   FINANZLOCK_LLAVE_CLAVE  su contraseña
+# Sin ellos no publica nada: un APK firmado con otra llave no se podría instalar encima del anterior.
+name: Android
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'android/**'
+      - 'index.html'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'capacitor.config.json'
+      - 'vite.config.ts'
+      - 'scripts/apk.mjs'
+      - '.github/workflows/android.yml'
+  workflow_dispatch:
+
+# Una sola publicación a la vez, en orden.
+concurrency:
+  group: android
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: ¿Están los secretos de la firma?
+        id: firma
+        env:
+          LLAVE: ${{ secrets.FINANZLOCK_LLAVE }}
+          CLAVE: ${{ secrets.FINANZLOCK_LLAVE_CLAVE }}
+        run: |
+          if [ -n "$LLAVE" ] && [ -n "$CLAVE" ]; then
+            echo "hay=si" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Faltan los secretos FINANZLOCK_LLAVE y FINANZLOCK_LLAVE_CLAVE: no se publica el APK."
+          fi
+
+      - uses: actions/setup-node@v7
+        if: steps.firma.outputs.hay == 'si'
+        with:
+          node-version: 24
+          cache: npm
+
+      - uses: actions/setup-java@v5
+        if: steps.firma.outputs.hay == 'si'
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - run: npm ci
+        if: steps.firma.outputs.hay == 'si'
+
+      - name: Pruebas
+        if: steps.firma.outputs.hay == 'si'
+        run: npm test && npx tsc --noEmit
+
+      - name: Armar el APK firmado
+        if: steps.firma.outputs.hay == 'si'
+        env:
+          LLAVE: ${{ secrets.FINANZLOCK_LLAVE }}
+          FINANZLOCK_LLAVE_CLAVE: ${{ secrets.FINANZLOCK_LLAVE_CLAVE }}
+          FINANZLOCK_COMPILACION: ${{ github.run_number }}
+        run: |
+          echo "$LLAVE" | base64 --decode > "$RUNNER_TEMP/finanzlock.p12"
+          chmod +x android/gradlew
+          FINANZLOCK_LLAVE="$RUNNER_TEMP/finanzlock.p12" node scripts/apk.mjs
+          rm -f "$RUNNER_TEMP/finanzlock.p12"
+
+      - name: Publicar la versión
+        if: steps.firma.outputs.hay == 'si'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMERO: ${{ github.run_number }}
+        run: |
+          gh release create "android-$NUMERO" apk/FinanzLock.apk \
+            --title "FinanzLock para Android ($NUMERO)" \
+            --notes "Descargá FinanzLock.apk desde el celular y abrilo para instalarlo o actualizarlo." \
+            --target "$GITHUB_SHA" --latest

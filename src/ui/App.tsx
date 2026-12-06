@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo } from 'react'
-import { escritorio } from '../datos/escritorio.ts'
+import { plataforma } from '../datos/plataforma.ts'
 import { crearRepositorioLocal } from '../datos/local.ts'
 import { VERSION_DATOS } from '../dominio/documentos.ts'
 import {
@@ -20,7 +20,7 @@ import { Inicio } from './pantallas/Inicio.tsx'
 import { Mensuales } from './pantallas/Mensuales.tsx'
 
 export function App() {
-  return <>{escritorio ? <EnEscritorio /> : <SinCuenta />}<Actualizando /></>
+  return <>{plataforma() ? <ConPlataforma /> : <SinCuenta />}<Actualizando /></>
 }
 
 /** Tapa la app mientras se baja la versión nueva y se recarga (no la desmonta: puede haber cambios por mandar). */
@@ -34,9 +34,9 @@ function SinCuenta() {
   return <ProveedorApp repo={repo} usuario={null}><Principal /></ProveedorApp>
 }
 
-/** La app de escritorio: datos en un archivo de esta PC, detrás del PIN. */
-function EnEscritorio() {
-  return <ConPin api={escritorio!}>{(repo) => <ProveedorApp repo={repo} usuario={null}><Principal /></ProveedorApp>}</ConPin>
+/** En la PC o en Android: los datos detrás del PIN. */
+function ConPlataforma() {
+  return <ConPin api={plataforma()!}>{(repo) => <ProveedorApp repo={repo} usuario={null}><Principal /></ProveedorApp>}</ConPin>
 }
 
 /** Portada de carga. Sin `texto` se ve igual que la de index.html, así el paso de una a otra no se nota. */
@@ -118,7 +118,9 @@ function Sincronizacion() {
   const { repo, instantanea, enLinea } = useApp()
   const n = instantanea.pendientes
   const cambios = n === 1 ? '1 cambio pendiente' : `${n} cambios pendientes`
-  const [clase, texto] = repo.local
+  const [clase, texto] = instantanea.sincro
+    ? [instantanea.sincro.clase, instantanea.sincro.texto]
+    : repo.local
     ? ['neutro', 'Solo en este dispositivo']
     : !enLinea
       ? ['espera', n ? `Sin conexión · ${cambios}` : 'Sin conexión']

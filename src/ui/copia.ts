@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { plataforma } from '../datos/plataforma.ts'
 import { marcarCopia } from '../dominio/acciones.ts'
 import type { Estado } from '../dominio/documentos.ts'
 import { exportarCopia } from '../dominio/respaldo.ts'
@@ -6,6 +7,9 @@ import { useApp } from './contexto.tsx'
 
 /** En el iPhone abre "Compartir" (Archivos, correo…); en la PC descarga. false si se canceló. */
 export async function entregar(nombre: string, contenido: string, tipo: string): Promise<boolean> {
+  // En Android el WebView no descarga archivos: la plataforma lo guarda y abre «Compartir».
+  const p = plataforma()
+  if (p?.entregarArchivo) return p.entregarArchivo(nombre, contenido, tipo)
   const archivo = new File([contenido], nombre, { type: tipo })
   const esCelular = matchMedia('(pointer: coarse)').matches
   if (esCelular && navigator.canShare?.({ files: [archivo] })) {

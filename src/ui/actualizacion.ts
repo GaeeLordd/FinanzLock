@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react'
-import type { Busqueda } from '../datos/escritorio.ts'
-import { escritorio } from '../datos/escritorio.ts'
+import type { Busqueda } from '../datos/plataforma.ts'
+import { plataforma } from '../datos/plataforma.ts'
 
 // FinanzLock se actualiza desde su repositorio de GitHub: al abrir compara con la última versión y, si hay
 // una nueva, la baja, la compila y se reinicia sola. Las pantallas solo leen el estado.
@@ -18,8 +18,9 @@ const espera = (ms: number) => new Promise<null>((f) => setTimeout(() => f(null)
 const ESPERA_AL_ABRIR = 4000
 
 export async function buscarVersionNueva(): Promise<Busqueda | null> {
-  if (!escritorio) return null
-  const r = await escritorio.buscarActualizacion().catch(() => ({ estado: 'sin-conexion' }) as const)
+  const p = plataforma()
+  if (!p) return null
+  const r = await p.buscarActualizacion().catch(() => ({ estado: 'sin-conexion' }) as const)
   if (r.estado === 'hay' && !hayVersionNueva) {
     hayVersionNueva = true
     avisar()
@@ -33,12 +34,20 @@ export async function buscarVersionNueva(): Promise<Busqueda | null> {
 
 /** Baja la versión nueva y reinicia la app. Mientras tanto se ve la portada con «Actualizando…». */
 export async function actualizarApp() {
-  if (actualizando || !escritorio) return
+  const p = plataforma()
+  if (actualizando || !p) return
   actualizando = true
   error = ''
   avisar()
-  const r = await escritorio.actualizar().catch((e: Error) => ({ ok: false, error: e.message }))
-  // Si salió bien la app ya se está reiniciando.
+  const r: { ok: boolean; error?: string; descarga?: boolean } = await p.actualizar().catch((e: Error) => ({ ok: false, error: e.message }))
+  // En Android se abrió la descarga: la instala Android y la app sigue abierta mientras tanto.
+  if (r.descarga) {
+    actualizando = false
+    hayVersionNueva = false
+    avisar()
+    return
+  }
+  // En la PC, si salió bien, la app ya se está reiniciando.
   if (r.ok) return
   actualizando = false
   error = r.error ?? 'No se pudo actualizar.'
@@ -50,7 +59,8 @@ let alAbrir: Promise<void> | undefined
 export function revisarAlAbrir(): Promise<void> {
   alAbrir ??= (async () => {
     const r = await Promise.race([buscarVersionNueva(), espera(ESPERA_AL_ABRIR)])
-    if (r?.estado === 'hay') await actualizarApp()
+    // En Android no se actualiza sola (habría que abrir la descarga cada vez): se ofrece con un aviso.
+    if (r?.estado === 'hay' && plataforma()?.tipo === 'escritorio') await actualizarApp()
   })()
   return alAbrir
 }
